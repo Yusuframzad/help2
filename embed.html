@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Mockup Embed</title>
+  <!--
+    iframe-friendly page. Host this repo on GitHub Pages, then embed:
+    <iframe src="https://yusuframzad.github.io/help2/embed.html?product=mug&color=%23ffffff"
+            style="width:100%;height:520px;border:0" allow="fullscreen"></iframe>
+
+    URL parameters (all optional):
+      product      tshirt | mug | phone | box | poster
+      products     comma list for the dropdown, e.g. mug,tshirt
+      image        URL of the design (the server must allow CORS)
+      color        product color, e.g. %23ff0000 for #ff0000
+      bg           background color, e.g. %23f3f4f6 (default transparent)
+      ui           false to hide the toolbar
+      rotate       true to auto-rotate
+      scale        design size 0.1 – 2
+      model        URL of a .glb/.gltf model
+      printMesh    mesh/material name in the model that gets the design
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; }
+    #viewer { height: 100%; }
+    #viewer .m3d-root { border-radius: 0; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewer"></div>
+  <script type="module">
+    import { createMockup } from './src/mockup3d.js';
+
+    const p = new URLSearchParams(location.search);
+    const num = (k) => (p.has(k) ? parseFloat(p.get(k)) : undefined);
+    const opts = {
+      product: p.get('product') || 'tshirt',
+      products: p.get('products') ? p.get('products').split(',') : null,
+      image: p.get('image'),
+      color: p.get('color'),
+      background: p.get('bg') || 'transparent',
+      ui: p.get('ui') !== 'false',
+      autoRotate: p.get('rotate') === 'true',
+      model: p.get('model'),
+      printMeshName: p.get('printMesh'),
+    };
+    if (num('scale') !== undefined) opts.designScale = num('scale');
+
+    const mockup = createMockup('#viewer', {
+      ...opts,
+      // Tell the parent page what changed, so it can react (optional).
+      onChange: (state) => parent.postMessage({ type: 'mockup3d:change', state }, '*'),
+    });
+
+    // Let the parent page control the viewer:
+    // iframe.contentWindow.postMessage({ type: 'mockup3d', action: 'setColor', args: ['#ff0000'] }, '*')
+    const allowed = ['setProduct', 'setImage', 'setColor', 'setDesignScale', 'setDesignOffset', 'setAutoRotate', 'resetView', 'download'];
+    window.addEventListener('message', (e) => {
+      const d = e.data;
+      if (!d || d.type !== 'mockup3d' || !allowed.includes(d.action)) return;
+      mockup[d.action](...(Array.isArray(d.args) ? d.args : []));
+    });
+  </script>
+</body>
+</html>

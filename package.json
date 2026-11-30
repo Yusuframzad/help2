@@ -1,0 +1,17 @@
+{
+  "name": "3d-mockup",
+  "version": "1.0.0",
+  "description": "Embeddable 3D product mockup viewer (T-shirt, mug, phone case, box, poster) for any website. Built on Three.js.",
+  "type": "module",
+  "main": "src/mockup3d.js",
+  "module": "src/mockup3d.js",
+  "files": ["src"],
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["3d", "mockup", "product", "threejs", "tshirt", "mug", "embed", "webgl"],
+  "license": "MIT",
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iframe embed — 3D Mockup</title>
+  <style>body{margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#f3f4f6}button{padding:8px 14px;margin:4px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}iframe{width:100%;height:520px;border:0;border-radius:14px;background:#fff}</style>
+</head>
+<body>
+  <h1>iframe embed (works on Wix, Squarespace, Shopify, WordPress…)</h1>
+  <p>After you enable GitHub Pages, point <code>src</code> at <code>https://yusuframzad.github.io/help2/embed.html</code>.</p>
+
+  <iframe id="m" src="../embed.html?product=mug&rotate=true" title="3D product mockup" allow="fullscreen"></iframe>
+
+  <p>Optional: control it from the parent page.</p>
+  <button onclick="send('setProduct', 'tshirt')">T-shirt</button>
+  <button onclick="send('setColor', '#ef4444')">Red</button>
+  <button onclick="send('download')">Download</button>
+
+  <script>
+    const frame = document.getElementById('m');
+    function send(action, ...args) {
+      frame.contentWindow.postMessage({ type: 'mockup3d', action, args }, '*');
+    }
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'mockup3d:change') console.log('mockup changed', e.data.state);
+    });
+  </script>
+</body>
+</html>

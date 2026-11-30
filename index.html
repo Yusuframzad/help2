@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Mockup — free 3D product mockups for your website</title>
+  <meta name="description" content="Upload a design and preview it on a 3D T-shirt, mug, phone case, box or poster. Free, open source, embeddable on any website." />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #111827; background: #f3f4f6; }
+    header { max-width: 1100px; margin: 0 auto; padding: 32px 20px 12px; }
+    h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; }
+    p.lead { margin: 0; color: #4b5563; }
+    main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 40px; }
+    #viewer { height: min(72vh, 680px); background: radial-gradient(circle at 50% 35%, #ffffff, #e5e7eb); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.08); }
+    section { margin-top: 32px; }
+    h2 { font-size: 20px; margin: 0 0 8px; }
+    pre { background: #111827; color: #e5e7eb; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    a { color: #4f46e5; }
+    footer { text-align: center; color: #6b7280; font-size: 14px; padding: 20px; }
+  </style>
+
+  <!-- Three.js from a CDN. Pin the version so updates never break your site. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>3D Mockup</h1>
+    <p class="lead">Upload your logo or artwork and see it on a 3D product. Drag to rotate, scroll to zoom, then download a PNG.</p>
+  </header>
+
+  <main>
+    <div id="viewer"></div>
+
+    <section>
+      <h2>Put this on your own website</h2>
+      <p>Paste this where you want the viewer to appear.</p>
+      <pre><code>&lt;script type="importmap"&gt;
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+&lt;/script&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/Yusuframzad/help2@main/src/mockup3d.js"&gt;&lt;/script&gt;
+
+&lt;div data-mockup3d data-product="mug" style="height:500px"&gt;&lt;/div&gt;</code></pre>
+      <p>Can't add scripts (Wix, Squarespace, some page builders)? Use the iframe version instead — see the <a href="README.md">README</a>.</p>
+    </section>
+  </main>
+
+  <footer>Open source · MIT License · Built with <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a></footer>
+
+  <script type="module">
+    import { createMockup } from './src/mockup3d.js';
+
+    const params = new URLSearchParams(location.search);
+    window.mockup = createMockup('#viewer', {
+      product: params.get('product') || 'tshirt',
+      image: params.get('image') || null,
+      color: params.get('color') || null,
+    });
+  </script>
+</body>
+</html>

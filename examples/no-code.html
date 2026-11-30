@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No-code setup — 3D Mockup</title>
+  <style>body{margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#f3f4f6;color:#111827}.box{height:460px;background:#fff;border-radius:14px;margin:12px 0 28px}button{padding:8px 14px;margin:4px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}</style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="../src/mockup3d.js"></script>
+</head>
+<body>
+  <h1>No-code setup with data attributes</h1>
+
+  <h2>Mug with the full toolbar</h2>
+  <div class="box" data-mockup3d data-product="mug"></div>
+
+  <h2>Black T-shirt, auto-rotating, no toolbar</h2>
+  <div class="box" data-mockup3d data-product="tshirt" data-color="#111111" data-ui="false" data-auto-rotate="true"></div>
+
+  <h2>Dropdown limited to two products</h2>
+  <div class="box" data-mockup3d data-product="box" data-products="box,poster" data-background="#fafafa"></div>
+</body>
+</html>

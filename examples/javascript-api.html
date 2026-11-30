@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JavaScript API — 3D Mockup</title>
+  <style>body{margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#f3f4f6;color:#111827}.box{height:460px;background:#fff;border-radius:14px;margin:12px 0 28px}button{padding:8px 14px;margin:4px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}</style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1>Control the viewer with your own buttons</h1>
+  <div>
+    <button data-product="tshirt">T-Shirt</button>
+    <button data-product="mug">Mug</button>
+    <button data-product="phone">Phone case</button>
+    <button data-product="box">Box</button>
+    <button data-product="poster">Poster</button>
+    |
+    <button data-color="#ffffff">White</button>
+    <button data-color="#111111">Black</button>
+    <button data-color="#1d4ed8">Blue</button>
+    |
+    <input type="file" id="file" accept="image/*" />
+    <button id="dl">Download</button>
+  </div>
+  <div id="viewer" class="box"></div>
+  <pre id="state"></pre>
+
+  <script type="module">
+    import { createMockup } from '../src/mockup3d.js';
+
+    const mockup = createMockup('#viewer', {
+      product: 'tshirt',
+      ui: false,                // hide the built-in toolbar; we use our own buttons
+      background: '#ffffff',
+      onChange: (s) => (document.getElementById('state').textContent = JSON.stringify(s, null, 2)),
+    });
+
+    document.querySelectorAll('[data-product]').forEach((b) => b.onclick = () => mockup.setProduct(b.dataset.product));
+    document.querySelectorAll('[data-color]').forEach((b) => b.onclick = () => mockup.setColor(b.dataset.color));
+    document.getElementById('file').onchange = (e) => mockup.setImage(e.target.files[0]);
+    document.getElementById('dl').onclick = () => mockup.download('my-product.png');
+  </script>
+</body>
+</html>

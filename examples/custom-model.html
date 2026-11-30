@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your own 3D model — 3D Mockup</title>
+  <style>body{margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#f3f4f6;color:#111827}.box{height:460px;background:#fff;border-radius:14px;margin:12px 0 28px}button{padding:8px 14px;margin:4px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}</style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1>Use your own .glb / .gltf model</h1>
+  <p>
+    Export your product from Blender (or any 3D tool) as <code>.glb</code>, with UVs unwrapped so the
+    printable area fills the 0–1 UV square. Give that mesh or its material a name like <code>Print</code>.
+  </p>
+  <p><input type="text" id="url" placeholder="https://example.com/my-product.glb" size="50" /> <button id="load">Load model</button></p>
+  <div id="viewer" class="box"></div>
+
+  <script type="module">
+    import { createMockup } from '../src/mockup3d.js';
+
+    const mockup = createMockup('#viewer', { product: 'mug' });
+
+    document.getElementById('load').onclick = () => {
+      const url = document.getElementById('url').value.trim();
+      if (!url) return;
+      mockup.loadModel(url, {
+        printMeshName: 'Print', // null = apply the design to every mesh
+        printAspect: 1,         // width / height of the UV print area
+      });
+    };
+
+    // Or create it directly:
+    // createMockup('#viewer', { model: 'models/bottle.glb', printMeshName: 'Label', printAspect: 2.5 });
+  </script>
+</body>
+</html>

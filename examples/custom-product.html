@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Custom product — 3D Mockup</title>
+  <style>body{margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#f3f4f6;color:#111827}.box{height:460px;background:#fff;border-radius:14px;margin:12px 0 28px}button{padding:8px 14px;margin:4px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}</style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1>Add your own product: a tote bag and a sticker</h1>
+  <div id="viewer" class="box"></div>
+
+  <script type="module">
+    import { createMockup, registerProduct } from '../src/mockup3d.js';
+
+    registerProduct('tote', {
+      label: 'Tote Bag',
+      defaultColor: '#efe6d2',
+      build({ THREE, color, printMaterial }) {
+        const group = new THREE.Group();
+        const canvasMat = new THREE.MeshStandardMaterial({ color, roughness: 1 });
+        group.add(new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 0.18), canvasMat));
+
+        // two handles
+        [-0.55, 0.55].forEach((x) => {
+          const h = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.04, 12, 48, Math.PI), canvasMat);
+          h.position.set(x, 1.3, 0);
+          h.scale.set(0.6, 1.4, 1);
+          group.add(h);
+        });
+
+        // print area on the front (width 1.8, height 1.8)
+        const print = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8), printMaterial(1));
+        print.position.set(0, -0.15, 0.091);
+        group.add(print);
+
+        // colorMaterials: materials recolored by setColor()
+        return { object: group, colorMaterials: [canvasMat] };
+      },
+    });
+
+    registerProduct('sticker', {
+      label: 'Round Sticker',
+      defaultColor: '#ffffff',
+      build({ THREE, color, printMaterial }) {
+        const group = new THREE.Group();
+        const base = new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 1 });
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.03, 96), base);
+        disc.rotation.x = Math.PI / 2;
+        group.add(disc);
+        const print = new THREE.Mesh(new THREE.CircleGeometry(1.32, 96), printMaterial(1));
+        print.position.z = 0.016;
+        group.add(print);
+        return { object: group, colorMaterials: [base] };
+      },
+    });
+
+    createMockup('#viewer', { product: 'tote', products: ['tote', 'sticker', 'tshirt', 'mug'] });
+  </script>
+</body>
+</html>
